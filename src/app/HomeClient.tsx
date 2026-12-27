@@ -31,7 +31,7 @@ export default function Home() {
         <div className={styles.homeHeroCopy}>
           <p className={styles.eyebrow}>Opening {studioOpeningDate} · Birkirkara, Malta</p>
           <h1>Make something worth keeping.</h1>
-          <p className={styles.heroLead}>Discover glass, pottery, mosaic and pottery painting in one creative studio. Try something new, learn a skill or make creativity part of your everyday life.</p>
+          <p className={styles.heroLead}>Crafteris Studio in Birkirkara, Malta, is home to pottery, glass and mosaic. Try pottery painting, learn a new skill or make creativity part of your everyday life.</p>
           <p className={styles.brandIntro}><strong>Home of GlassXpressions.</strong> The same glass studio you know, with more ways to create.</p>
           <img className={styles.glassLogo} src="/glassxpressions-current-logo.png" alt="GlassXpressions Creative Studio" />
           <div className={styles.homeActions}><Link href="/explore">Explore the studio</Link><a href={studioEmailLink("Crafteris Studio opening interest")}>Register your interest</a></div>
