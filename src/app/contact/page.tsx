@@ -1,4 +1,5 @@
 "use client";
+import { studioEmailLink } from "@/lib/studio-contact";
 import { studioContact, studioMapUrl } from "@/lib/studio-contact";
 
 
@@ -975,7 +976,7 @@ export default function ContactPage() {
 
                   contact?.subtitle ||
 
-                  "Choose the reason for your enquiry and give us a few details. Your message will go directly to the studio team."}
+                  "Tell us what you’re interested in and the studio team will get back to you."}
 
               </p>
 
@@ -1068,7 +1069,7 @@ export default function ContactPage() {
 
             </div>
 
-            {/* FORM */}
+            {process.env.NEXT_PUBLIC_CRAFTERIS_ENQUIRY_FORM_ENABLED === "true" ? (
 
             <div
 
@@ -1783,6 +1784,16 @@ export default function ContactPage() {
               </form>
 
             </div>
+
+            ) : (
+              <div className={styles.formCard}>
+                <h3>Email the studio</h3>
+                <p>Tell us which activity, membership or existing booking you’re asking about.</p>
+                <a className={styles.submitButton} href={studioEmailLink(form.reason, form.message)}>
+                  Email info@crafteris.com
+                </a>
+              </div>
+            )}
 
           </section>
 

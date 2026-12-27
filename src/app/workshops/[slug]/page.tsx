@@ -1,3 +1,4 @@
+import { studioEmailLink } from "@/lib/studio-contact";
 import { pageSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 import { workshopCatalogue } from "@/lib/workshop-catalogue";
@@ -542,14 +543,7 @@ export default async function WorkshopPage({
                     </div>
 
                     {remaining > 0 ? (
-                      <Link
-                        href={`/book?activity=workshop&slug=${encodeURIComponent(workshop.slug)}&session=${encodeURIComponent(session.id)}`} 
-                        className={
-                          styles.sessionButton
-                        }
-                      >
-                        Book Now
-                      </Link>
+                      <a href={studioEmailLink(workshop.title)} className={styles.sessionButton}>Enquire</a>
                     ) : (
                       <span
                         className={

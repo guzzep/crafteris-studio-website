@@ -6,10 +6,11 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { createClient } from "@/lib/supabase/client";
 import styles from "./page.module.css";
+import { studioEmailLink, studioOpeningDate } from "@/lib/studio-contact";
 
 const offerings = [
   { title: "Discover the crafts", text: "Paint your own pottery, explore fused and stained glass, shape clay or make a mosaic. Find the craft that speaks to you.", image: "/cards/paint-your-own-pottery.png", href: "/explore", label: "Explore the studio" },
-  { title: "Book a creative experience", text: "Enjoy a guided workshop, a pottery painting session or a course. Come on your own or share the experience with someone.", image: "/cards/workshops.png", href: "/whats-on", label: "See what’s on" },
+  { title: "Explore creative experiences", text: "Enjoy a guided workshop, a pottery painting session or a course. Come on your own or share the experience with someone.", image: "/cards/workshops.png", href: "/whats-on", label: "See what’s on" },
   { title: "Make it your studio", text: "One membership for glass, pottery and mosaic. Enjoy shared facilities, flexible access and a community of makers.", image: "/membership-page/membership-hero.png", href: "/membership", label: "Discover membership" },
 ];
 
@@ -28,12 +29,12 @@ export default function Home() {
     <main>
       <section className={styles.homeHero}>
         <div className={styles.homeHeroCopy}>
-          <p className={styles.eyebrow}>Your creative studio in Birkirkara, Malta</p>
+          <p className={styles.eyebrow}>Opening {studioOpeningDate} · Birkirkara, Malta</p>
           <h1>Make something worth keeping.</h1>
           <p className={styles.heroLead}>Discover glass, pottery, mosaic and pottery painting in one creative studio. Try something new, learn a skill or make creativity part of your everyday life.</p>
           <p className={styles.brandIntro}><strong>Home of GlassXpressions.</strong> The same glass studio you know, with more ways to create.</p>
           <img className={styles.glassLogo} src="/glassxpressions-current-logo.png" alt="GlassXpressions Creative Studio" />
-          <div className={styles.homeActions}><Link href="/explore">Explore the studio</Link><Link href="/whats-on">Book an experience</Link></div>
+          <div className={styles.homeActions}><Link href="/explore">Explore the studio</Link><a href={studioEmailLink("Crafteris Studio opening interest")}>Register your interest</a></div>
         </div>
         {heroImage.startsWith("/") && !heroImage.startsWith("//") ? <Image className={styles.homeHeroPhoto} src={heroImage} alt="Colourful creative work at Crafteris" width={1200} height={800} sizes="(max-width: 600px) 100vw, 55vw" priority /> : <img className={styles.homeHeroPhoto} src={heroImage} alt="Colourful creative work at Crafteris" fetchPriority="high" />}
       </section>
@@ -46,7 +47,6 @@ export default function Home() {
           <div className={styles.offeringCopy}><h3>{item.title}<span aria-hidden="true">↗</span></h3><p>{item.text}</p><span className={styles.cardLink}>{item.label} →</span></div>
         </Link>)}</div>
       </section>
-      <section id="member-app" className={styles.memberApp} aria-labelledby="member-app-heading"><div><p className={styles.eyebrow}>Included with every active membership</p><h2 id="member-app-heading">Your studio. At your fingertips.</h2><p>Make the most of your creative time with the Crafteris Member App. Manage your membership, plan your visits and keep your creative projects together in one place.</p><div className={styles.homeActions}><Link href="/member-login">Member Login</Link><Link href="/membership#member-app">Discover the Member App →</Link></div></div><div className={styles.appFeatures}>{[["Book your studio time","Reserve eligible workspaces and pottery wheels."],["Know your balance","Check studio hours, glazing hours and loyalty rewards."],["Manage your visits","View, cancel and reschedule bookings."],["Your creative journal","Keep project notes, materials, glaze combinations and photos."]].map(([title,description])=><article key={title}><h3>{title}</h3><p>{description}</p></article>)}</div></section>
       <section className={styles.groupFeature} aria-labelledby="group-heading">
         <Image src="/team-building/team-building.jpg" alt="A group enjoying a creative activity together" width={1200} height={800} sizes="(max-width: 600px) 100vw, 50vw" />
         <div><p className={styles.eyebrow}>Better together</p><h2 id="group-heading">Make memories together.</h2><p>Plan a creative team event, birthday, school visit or private celebration. We’ll help you choose an activity that suits your group.</p><Link href="/team-building">Explore group experiences →</Link></div>

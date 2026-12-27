@@ -1,3 +1,4 @@
+import { studioEmailLink } from "@/lib/studio-contact";
 import { pageSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 
@@ -449,7 +450,7 @@ export default async function ProgrammePage({
           )}
         </section>
 
-        {sessions.length > 0 && <section className={styles.finalCta}><div className={styles.finalInner}><Link className={styles.primaryButton} href={`/book?activity=course&slug=${encodeURIComponent(programme.slug)}`}>Enrol Now <ArrowRight size={16}/></Link><p><Link href="/booking-terms">Read workshop and course booking terms</Link></p></div></section>}
+        {sessions.length > 0 && <section className={styles.finalCta}><div className={styles.finalInner}><a className={styles.primaryButton} href={studioEmailLink(programme.title)}>Enquire <ArrowRight size={16}/></a><p><Link href="/booking-terms">Read workshop and course booking terms</Link></p></div></section>}
         {/* INFO */}
         <section
           className={styles.infoSection}

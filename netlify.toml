@@ -8,3 +8,14 @@
   CRAFTERIS_INDEXABLE = "false"
 [context.deploy-preview.environment]
   CRAFTERIS_INDEXABLE = "false"
+  CRAFTERIS_CUSTOMER_BOOKING_ENABLED = "false"
+  NEXT_PUBLIC_CRAFTERIS_ENQUIRY_FORM_ENABLED = "false"
+  NEXT_PUBLIC_SUPABASE_URL = "https://preview-placeholder.invalid"
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = "preview-placeholder"
+
+[context."website/preopening".environment]
+  CRAFTERIS_INDEXABLE = "false"
+  CRAFTERIS_CUSTOMER_BOOKING_ENABLED = "false"
+  NEXT_PUBLIC_CRAFTERIS_ENQUIRY_FORM_ENABLED = "false"
+  NEXT_PUBLIC_SUPABASE_URL = "https://preview-placeholder.invalid"
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = "preview-placeholder"

@@ -5,7 +5,7 @@ const business = {
   "@context": "https://schema.org", "@type": "LocalBusiness",
   "@id": "https://crafteris.studio/#studio", name: "Crafteris Studio – Home to GlassXpressions",
   url: "https://crafteris.studio", telephone: "+356 7798 1366", email: "info@crafteris.com",
-  address: { "@type": "PostalAddress", streetAddress: "314, Fleur-de-Lis Road", addressLocality: "Birkirkara", postalCode: "BKR 9067", addressCountry: "MT" },
+  address: { "@type": "PostalAddress", streetAddress: "314, Fleur de Lys Road", addressLocality: "Birkirkara", postalCode: "BKR 9067", addressCountry: "MT" },
   areaServed: { "@type": "Country", name: "Malta" },
   description: "Creative studio in Birkirkara for pottery painting, pottery classes, glass and mosaic workshops, studio memberships, ceramic firing and creative team building."
 };

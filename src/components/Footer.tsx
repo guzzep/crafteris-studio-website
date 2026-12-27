@@ -1,5 +1,5 @@
 "use client";
-import { studioContact, studioMapUrl } from "@/lib/studio-contact";
+import { studioContact, studioEmailLink, studioMapUrl } from "@/lib/studio-contact";
 
 
 import {
@@ -285,9 +285,7 @@ export default function Footer() {
               Gallery
             </Link>
 
-            <Link href="/shop?category=gift-vouchers">
-              Gift Vouchers
-            </Link>
+            <a href={studioEmailLink("Gift voucher enquiry")}>Gift voucher enquiries</a>
 
             <Link href="/faqs">
               FAQs
@@ -311,17 +309,9 @@ export default function Footer() {
               styles.footerColumn
             }
           >
-            <h3>
-              Account
-            </h3>
+            <h3>Studio support</h3>
 
-            <Link href="/member-login">
-              Member Login
-            </Link>
-
-            <Link href="/manage-booking">
-              Manage Booking
-            </Link>
+            <Link href="/contact">Booking and voucher help</Link>
 
             <div
               className={
