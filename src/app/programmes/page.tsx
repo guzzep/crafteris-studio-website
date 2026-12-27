@@ -1,3 +1,4 @@
+import { studioEmailLink } from "@/lib/studio-contact";
 import Link from "next/link";
 
 import {
@@ -691,7 +692,7 @@ export default async function ProgrammesPage() {
                             )}
                           </span>
 
-                          <div className={styles.cardActions}><Link className={styles.exploreButton} href={`/programmes/${programme.slug}`}>Explore Course</Link><Link className={styles.bookButton} href={`/book?activity=course&slug=${encodeURIComponent(programme.slug)}`}>Enrol Now</Link></div>
+                          <div className={styles.cardActions}><Link className={styles.exploreButton} href={`/programmes/${programme.slug}`}>Explore Course</Link><a className={styles.bookButton} href={studioEmailLink(programme.title)}>Enquire</a></div>
                         </div>
                       </div>
                     </article>

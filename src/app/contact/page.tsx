@@ -1,4 +1,5 @@
 "use client";
+import { studioEmailLink } from "@/lib/studio-contact";
 import { studioContact, studioMapUrl } from "@/lib/studio-contact";
 
 
@@ -311,6 +312,18 @@ export default function ContactPage() {
   const [error, setError] =
 
     useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const reason = params.get("reason");
+    const subject = params.get("subject")?.trim().slice(0, 160);
+    const allowed = ["General enquiry","Booking help","Workshop","Programme","Membership","Home Maker membership","Private group","Team building","School or organisation","Gift voucher","Shop","Shop and materials","Firing and kiln hire","Supplier or press"];
+    setForm(current => ({
+      ...current,
+      reason: reason && allowed.includes(reason) ? reason : current.reason,
+      message: subject && !current.message ? "I would like to enquire about " + subject + ".\n\n" : current.message,
+    }));
+  }, []);
 
   useEffect(() => {
 
@@ -690,39 +703,20 @@ export default function ContactPage() {
 
     setSending(true);
 
-    const {
-      error: insertError,
-    } = await supabase
-      .from(
-        "contact_enquiries"
-      )
-      .insert({
-        names,
-        email,
-        phone:
-          phone || null,
-        reason:
-          form.reason.trim() ||
-          "General enquiry",
-        group_size:
-          groupSize,
-        message,
-        is_read: false,
+    try {
+      const response = await fetch("/.netlify/functions/studio-enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ names, email, phone, reason: form.reason, group_size: groupSize, message, website: form.website }),
       });
-
-    if (insertError) {
-      console.error(
-        "Contact enquiry error:",
-        insertError.message,
-        insertError.code,
-        insertError.details,
-        insertError.hint
-      );
-
-      setError(
-        "We couldn't send your message. Please try again."
-      );
-
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.ok !== true) {
+        setError(result.error || "We couldn't send your message. Please try again.");
+        setSending(false);
+        return;
+      }
+    } catch {
+      setError("We couldn't confirm your message was received. Please contact the studio if you need help.");
       setSending(false);
       return;
     }
@@ -982,7 +976,7 @@ export default function ContactPage() {
 
                   contact?.subtitle ||
 
-                  "Choose the reason for your enquiry and give us a few details. Your message will go directly to the studio team."}
+                  "Tell us what you’re interested in and the studio team will get back to you."}
 
               </p>
 
@@ -1075,7 +1069,7 @@ export default function ContactPage() {
 
             </div>
 
-            {/* FORM */}
+            {process.env.NEXT_PUBLIC_CRAFTERIS_ENQUIRY_FORM_ENABLED === "true" ? (
 
             <div
 
@@ -1732,9 +1726,8 @@ export default function ContactPage() {
 
                 </div>
 
-                <button
-
-                  type="submit"
+                <p>We use your details to respond to your enquiry. Please read our <Link href="/privacy">Privacy Policy</Link>. Avoid including unnecessary sensitive information.</p>
+                <button type="submit"
 
                   className={
 
@@ -1791,6 +1784,16 @@ export default function ContactPage() {
               </form>
 
             </div>
+
+            ) : (
+              <div className={styles.formCard}>
+                <h3>Email the studio</h3>
+                <p>Tell us which activity, membership or existing booking you’re asking about.</p>
+                <a className={styles.submitButton} href={studioEmailLink(form.reason, form.message)}>
+                  Email info@crafteris.com
+                </a>
+              </div>
+            )}
 
           </section>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { studioEmailLink } from "@/lib/studio-contact";
 import {
   useEffect,
   useMemo,
@@ -7,6 +8,7 @@ import {
 } from "react";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Facebook, Instagram } from "./SocialIcons";
 
 import { createClient } from "@/lib/supabase/client";
@@ -84,8 +86,8 @@ export default function Header() {
           className={styles.logo}
           onClick={closeMenu}
         >
-          <span>{siteName}</span>
-          <span className={styles.brandTagline}>Home of GlassXpressions</span>
+          <Image className={styles.brandLogo} src="/crafteris-creative-studio-logo.png" width={1983} height={793} sizes="(max-width: 520px) 140px, 185px" alt={siteName} />
+          <span className={styles.brandTagline}>Home to GlassXpressions</span>
         </Link>
 
         <nav
@@ -120,6 +122,8 @@ export default function Header() {
             Membership
           </Link>
 
+          <Link href="/team-building" onClick={closeMenu}>Groups &amp; Events</Link>
+
           <Link
             href="/shop"
             onClick={closeMenu}
@@ -131,8 +135,10 @@ export default function Header() {
             href="/visit"
             onClick={closeMenu}
           >
-            Visit &amp; Contact
+            Visit
           </Link>
+          <Link href="/contact" onClick={closeMenu}>Contact</Link>
+          <Link href="/faqs" className={styles.mobileOnly} onClick={closeMenu}>FAQs</Link>
         </nav>
 
         <div className={styles.headerActions}>
@@ -140,14 +146,9 @@ export default function Header() {
             {socials.facebook_url && /^https?:\/\//i.test(socials.facebook_url) && <a href={socials.facebook_url} target="_blank" rel="noopener noreferrer" aria-label="Crafteris on Facebook"><Facebook size={20} /></a>}
             {socials.instagram_url && /^https?:\/\//i.test(socials.instagram_url) && <a href={socials.instagram_url} target="_blank" rel="noopener noreferrer" aria-label="Crafteris on Instagram"><Instagram size={20} /></a>}
           </div>
-          <Link href="/member-login" className={styles.memberLogin} onClick={closeMenu}>Member Login</Link>
-          <Link
-            href="/book"
-            className={styles.bookNow}
-            onClick={closeMenu}
-          >
-            Book Now
-          </Link>
+          <a className={styles.bookNow} href={studioEmailLink("Crafteris Studio opening interest")}>
+            Register your interest
+          </a>
 
           <button
             type="button"

@@ -1,3 +1,5 @@
+import { studioEmailLink } from "@/lib/studio-contact";
+import { pageSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 
 import Link from "next/link";
@@ -167,29 +169,12 @@ async function getProgramme(slug: string) {
   };
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-
-  const result =
-    await getProgramme(slug);
-
-  if (!result) {
-    return {
-      title: "Programme | Crafteris",
-    };
-  }
-
-  return {
-    title: `${result.programme.title} | Crafteris`,
-
-    description:
-      result.programme
-        .short_description ||
-      result.programme.description ||
-      `Discover ${result.programme.title} at Crafteris Studio.`,
-  };
+  const result = await getProgramme(slug);
+  if (!result) return { title: "Course not found", robots: { index: false, follow: false } };
+  const item = result.programme;
+  return pageSeo("/programmes/" + encodeURIComponent(slug), item.title, (item.short_description || item.description || "Discover this creative course at Crafteris Studio in Malta.").slice(0, 160), item.image_url || "/programmes/programmes-hero.png");
 }
 
 export default async function ProgrammePage({
@@ -465,7 +450,7 @@ export default async function ProgrammePage({
           )}
         </section>
 
-        {sessions.length > 0 && <section className={styles.finalCta}><div className={styles.finalInner}><Link className={styles.primaryButton} href={`/book?activity=course&slug=${encodeURIComponent(programme.slug)}`}>Enrol Now <ArrowRight size={16}/></Link><p><Link href="/booking-terms">Read workshop and course booking terms</Link></p></div></section>}
+        {sessions.length > 0 && <section className={styles.finalCta}><div className={styles.finalInner}><a className={styles.primaryButton} href={studioEmailLink(programme.title)}>Enquire <ArrowRight size={16}/></a><p><Link href="/booking-terms">Read workshop and course booking terms</Link></p></div></section>}
         {/* INFO */}
         <section
           className={styles.infoSection}

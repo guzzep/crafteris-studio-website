@@ -1,5 +1,5 @@
 "use client";
-import { studioContact, studioMapUrl } from "@/lib/studio-contact";
+import { studioContact, studioEmailLink, studioMapUrl } from "@/lib/studio-contact";
 
 
 import {
@@ -22,7 +22,7 @@ import {
 
 import { Facebook, Instagram } from "./SocialIcons";
 
-import CookieBanner from "./CookieBanner";
+import CookieBanner, { openCookieSettings } from "./CookieBanner";
 
 import styles from "./Footer.module.css";
 
@@ -260,11 +260,11 @@ export default function Footer() {
             </Link>
 
             <Link href="/team-building">
-              Team Building
+              Groups &amp; Events
             </Link>
 
             <Link href="/visit">
-              Visit &amp; Contact
+              Visit
             </Link>
           </div>
 
@@ -285,9 +285,7 @@ export default function Footer() {
               Gallery
             </Link>
 
-            <Link href="/gift-vouchers">
-              Gift Vouchers
-            </Link>
+            <a href={studioEmailLink("Gift voucher enquiry")}>Gift voucher enquiries</a>
 
             <Link href="/faqs">
               FAQs
@@ -311,17 +309,9 @@ export default function Footer() {
               styles.footerColumn
             }
           >
-            <h3>
-              Account
-            </h3>
+            <h3>Studio support</h3>
 
-            <Link href="/member-login">
-              Member Login
-            </Link>
-
-            <Link href="/manage-booking">
-              Manage Booking
-            </Link>
+            <Link href="/contact">Booking and voucher help</Link>
 
             <div
               className={
@@ -384,6 +374,8 @@ export default function Footer() {
             <Link href="/cookies">
               Cookie Policy
             </Link>
+            <span>|</span>
+            <button type="button" className={styles.cookieSettings} onClick={openCookieSettings}>Cookie Settings</button>
 
             <span>|</span>
 

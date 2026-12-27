@@ -6,3 +6,10 @@ export const studioContact = {
   phoneHref: "tel:+35677981366",
 } as const;
 export const studioMapUrl = "https://www.google.com/maps/search/?api=1&query=35.893429%2C14.470350";
+
+export const studioOpeningDate = "Saturday, 6 February 2027";
+
+export function studioEmailLink(subject: string, body?: string): string {
+  const message = body ? "&body=" + encodeURIComponent(body) : "";
+  return `mailto:${studioContact.email}?subject=${encodeURIComponent(subject)}${message}`;
+}
