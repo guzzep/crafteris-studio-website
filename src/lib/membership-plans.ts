@@ -1,7 +1,7 @@
 export const makerPlans = [
-  { slug: "maker-light", name: "Maker Light", price: 44, hours: 2, rate: "5.08", upfront: 220, intro: "A regular place for creativity in your week.", access: "During studio opening hours, subject to availability." },
-  { slug: "maker-light-daytime", name: "Maker Light Daytime", price: 35, hours: 2, rate: "4.04", upfront: 175, intro: "Creative time while your weekdays are your own.", access: "Monday to Friday, with sessions ending by 16:00." },
-  { slug: "maker-plus", name: "Maker Plus", price: 75, hours: 4, rate: "4.33", upfront: 375, intro: "More time to explore and develop your projects.", access: "During studio opening hours, subject to availability." },
+  { slug: "maker-light", name: "Maker Light", price: 44, hours: 2, monthlyHours: "8 hours 40 minutes", rate: "5.08", upfront: 220, intro: "A regular place for creativity in your week.", access: "During studio opening hours, subject to availability." },
+  { slug: "maker-light-daytime", name: "Maker Light Daytime", price: 35, hours: 2, monthlyHours: "8 hours 40 minutes", rate: "4.04", upfront: 175, intro: "Creative time while your weekdays are your own.", access: "Monday to Friday, with sessions ending by 16:00." },
+  { slug: "maker-plus", name: "Maker Plus", price: 75, hours: 4, monthlyHours: "17 hours 20 minutes", rate: "4.33", upfront: 375, intro: "More time to explore and develop your projects.", access: "During studio opening hours, subject to availability." },
 ] as const;
 
 export const additionalPlans = [
@@ -16,7 +16,7 @@ export const membershipPlans = [
   ...makerPlans.map(plan => ({
     ...plan,
     price: `€${plan.price} per month or €${plan.upfront} prepaid for six months`,
-    description: `${plan.hours * 26} studio hours over six months. Monthly plans have an initial six-month commitment. ${plan.access}`,
+    description: `${plan.monthlyHours} of studio time added monthly. Equivalent to ${plan.hours} hours a week. Use your available hours flexibly. ${plan.hours * 26} studio hours over six months. Monthly plans have an initial six-month commitment. ${plan.access}`,
   })),
   ...additionalPlans,
 ];
