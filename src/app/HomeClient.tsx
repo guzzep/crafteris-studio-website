@@ -49,7 +49,7 @@ export default function Home() {
       </section>
       <section className={styles.celebrationsGrid} aria-label="Parties and groups">
         <Link className={styles.offeringCard} href="/team-building">
-          <Image src="/team-building/team-building.jpg" alt="A group enjoying a creative activity together" width={1200} height={800} sizes="(max-width: 700px) 100vw, 50vw" />
+          <Image src="/team-building/team-building.jpg" alt="A group enjoying a creative activity together" width={1200} height={800} sizes="(max-width: 700px) 100vw, 33vw" />
           <div className={styles.celebrationCopy}>
             <h2>Groups &amp; celebrations</h2>
             <p>Plan a creative team event, birthday, school visit or private celebration. We’ll help you choose an activity that suits your group.</p>
@@ -57,11 +57,19 @@ export default function Home() {
           </div>
         </Link>
         <Link className={styles.offeringCard} href="/creative-hen-parties">
-          <Image src="/hen-parties/prosecco.webp" alt="Pottery painting with prosecco and nibbles; hen-party design inspiration" width={1536} height={1024} sizes="(max-width: 700px) 100vw, 50vw" />
+          <Image src="/hen-parties/prosecco.webp" alt="Pottery painting with prosecco and nibbles; hen-party design inspiration" width={1536} height={1024} sizes="(max-width: 700px) 100vw, 33vw" />
           <div className={styles.celebrationCopy}>
             <h2>Hen parties</h2>
             <p>Pottery, prosecco and your favourite people. Paint a keepsake each or create a tea or dinner set together, with nibbles and time to celebrate. From €35 per person.</p>
             <span className={styles.cardLink}>Explore hen-party packages →</span>
+          </div>
+        </Link>
+        <Link className={styles.offeringCard} href="/creative-birthday-parties">
+          <Image src="/kids-parties/painted-little.webp" alt="Simple painted dragon and unicorn; AI-generated children's party painting inspiration" width={1536} height={1024} sizes="(max-width: 700px) 100vw, 33vw" />
+          <div className={styles.celebrationCopy}>
+            <h2>Kids’ birthday parties</h2>
+            <p>A birthday full of colour. Choose a pottery-painting package with guidance, glazing and firing included. From €22 per child.</p>
+            <span className={styles.cardLink}>Explore kids’ party packages</span>
           </div>
         </Link>
       </section>

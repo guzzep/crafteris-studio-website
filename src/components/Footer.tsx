@@ -265,6 +265,8 @@ export default function Footer() {
 
             <Link href="/creative-hen-parties">Hen parties</Link>
 
+            <Link href="/creative-birthday-parties">Kids’ birthday parties</Link>
+
             <Link href="/visit">
               Visit
             </Link>
