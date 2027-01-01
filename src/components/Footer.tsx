@@ -260,8 +260,10 @@ export default function Footer() {
             </Link>
 
             <Link href="/team-building">
-              Groups &amp; Events
+              Parties &amp; Groups
             </Link>
+
+            <Link href="/creative-hen-parties">Hen parties</Link>
 
             <Link href="/visit">
               Visit

@@ -122,7 +122,7 @@ export default function Header() {
             Membership
           </Link>
 
-          <Link href="/team-building" onClick={closeMenu}>Groups &amp; Events</Link>
+          <Link href="/team-building" onClick={closeMenu}>Parties &amp; Groups</Link>
 
           <Link
             href="/shop"
