@@ -2,4 +2,6 @@
 
 @media(max-width:700px){.page h1{font-size:36px;margin-bottom:16px}.hero>img{height:250px}.section{margin:32px 0}.types,.grid,.steps{gap:18px}.card>img{height:220px}.card>div{padding:18px}.pricing{margin:32px auto}.pricing,.cta{padding:20px}}
 
-.henFeature{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:40px;margin:50px 0;padding:28px;background:#f2eee3;border:1px solid #b7924a40;border-radius:12px}.henFeature img{width:100%;height:auto;border-radius:8px}.henFeature h2{font-family:Georgia,serif;font-size:clamp(28px,3vw,40px);line-height:1.2;margin-bottom:16px}.henFeature p{font-size:16px;line-height:1.7;margin-bottom:18px}.henFeature .button{display:inline-flex}@media(max-width:700px){.henFeature{grid-template-columns:1fr;gap:25px;padding:20px}}
+.henFeature{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:40px;margin:50px 0;padding:28px;background:#f2eee3;border:1px solid #b7924a40;border-radius:12px}.henFeature img{width:100%;height:auto;border-radius:8px}.henFeature h2{font-family:Georgia,serif;font-size:clamp(52px,6vw,80px);line-height:1.02;letter-spacing:-2px;margin:12px 0 18px}.henFeature p{font-size:16px;line-height:1.7;margin-bottom:18px}.henFeature .button{display:inline-flex}@media(max-width:700px){.henFeature{grid-template-columns:1fr;gap:25px;padding:20px}}
+
+.henFeature .henTagline{font-family:Georgia,serif;font-size:clamp(24px,2.4vw,30px);font-weight:700;line-height:1.25;margin:0 0 20px}@media(max-width:700px){.henFeature h2{font-size:clamp(46px,12vw,64px);letter-spacing:-1.5px}}
