@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { studioEmailLink } from "@/lib/studio-contact";
+import { bindPartyEnquiryForm } from "@/lib/party-enquiry";
 import { approvedMarkup } from "./approved-markup";
 
 const packages = {
@@ -51,12 +51,9 @@ export default function KidsPartyClient() {
       updateEstimate();
     }
 
-    function submit(event: Event) {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
+    const unbindEnquiry = bindPartyEnquiryForm({ form, response, getEnquiry: (data) => {
       const count = Number(guests.value);
-      if (!Number.isSafeInteger(count) || count < 1 || count > 20) return;
-      const data = new FormData(form);
+      if (!Number.isSafeInteger(count) || count < 1 || count > 20) return null;
       const item = packages[getPackage()];
       const date = String(data.get("date") || "");
       const displayDate = /^\d{4}-\d{2}-\d{2}$/.test(date)
@@ -74,26 +71,23 @@ export default function KidsPartyClient() {
         `Other details: ${String(data.get("notes") || "").trim() || "None provided"}`, "",
         "Please confirm availability, pottery choices, supervision, collection and the final booking details.",
       ].join("\n");
-      const emailLink = studioEmailLink(`Kids' birthday party enquiry - ${item.name}`, body);
-      response.replaceChildren();
-      response.append("Your enquiry is ready in your email app. Send it there to contact the studio. If it did not open, ");
-      const fallback = document.createElement("a");
-      fallback.href = emailLink;
-      fallback.textContent = "open the prepared email";
-      response.append(fallback, ". No date is reserved until the studio confirms it.");
-      response.hidden = false;
-      window.location.assign(emailLink);
-    }
+      return {
+        names: String(data.get("name") || ""),
+        email: String(data.get("email") || ""),
+        reason: "Kids' birthday party",
+        group_size: count,
+        message: body,
+      };
+    }});
 
     select.addEventListener("change", updateEstimate);
     guests.addEventListener("input", updateEstimate);
     choices.forEach(anchor => anchor.addEventListener("click", choose));
-    form.addEventListener("submit", submit);
     return () => {
       select.removeEventListener("change", updateEstimate);
       guests.removeEventListener("input", updateEstimate);
       choices.forEach(anchor => anchor.removeEventListener("click", choose));
-      form.removeEventListener("submit", submit);
+      unbindEnquiry();
     };
   }, []);
 

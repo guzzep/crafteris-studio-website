@@ -12,3 +12,5 @@
 @media(max-width:760px){.henPartyPage .card .description{min-height:0}.henPartyPage .hero-facts{font-size:12px}.henPartyPage .nav-links{top:122px}}
 
 .henPartyPage .form-bottom .button{flex-shrink:0;white-space:nowrap}.henPartyPage .enquiry-privacy{font-size:14px;margin-top:16px}.henPartyPage .enquiry-privacy a{text-decoration:underline}
+
+.henPartyPage .enquiry-honeypot{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}.henPartyPage [data-state="error"]{color:#8b2525;background:#fff0ed;border:1px solid #d5a39a;padding:14px;border-radius:6px}.henPartyPage button:disabled{opacity:.65;cursor:wait}

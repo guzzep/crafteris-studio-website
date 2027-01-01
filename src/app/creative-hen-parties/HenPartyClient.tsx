@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { studioEmailLink } from "@/lib/studio-contact";
+import { bindPartyEnquiryForm } from "@/lib/party-enquiry";
 import { approvedMarkup } from "./approved-markup";
 
 const packages = {
@@ -54,14 +54,11 @@ export default function HenPartyClient() {
       updateQuote();
     }
 
-    function submit(event: Event) {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      const data = new FormData(form);
+    const unbindEnquiry = bindPartyEnquiryForm({ form, response, getEnquiry: (data) => {
       const key = getPackage();
       const item = packages[key];
       const count = Number(guests.value);
-      if (!Number.isSafeInteger(count) || count < 10) return;
+      if (!Number.isSafeInteger(count) || count < 10) return null;
       const date = String(data.get("date") || "");
       const displayDate = /^\d{4}-\d{2}-\d{2}$/.test(date)
         ? new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "Europe/Malta" }).format(new Date(date + "T12:00:00Z"))
@@ -76,26 +73,23 @@ export default function HenPartyClient() {
         `Other details: ${String(data.get("notes") || "").trim() || "None provided"}`, "",
         "Please confirm availability, pottery selection and the final booking details.",
       ].join("\n");
-      const emailLink = studioEmailLink(`Hen party enquiry - ${item.name}`, body);
-      response.replaceChildren();
-      response.append("Your enquiry is ready in your email app. Send it there to contact the studio. If it did not open, ");
-      const fallback = document.createElement("a");
-      fallback.href = emailLink;
-      fallback.textContent = "open the prepared email";
-      response.append(fallback, ". No date is reserved until the studio confirms it.");
-      response.hidden = false;
-      window.location.assign(emailLink);
-    }
+      return {
+        names: String(data.get("name") || ""),
+        email: String(data.get("email") || ""),
+        reason: "Hen party",
+        group_size: count,
+        message: body,
+      };
+    }});
 
     select.addEventListener("change", updateQuote);
     guests.addEventListener("input", updateQuote);
     choices.forEach(anchor => anchor.addEventListener("click", choose));
-    form.addEventListener("submit", submit);
     return () => {
       select.removeEventListener("change", updateQuote);
       guests.removeEventListener("input", updateQuote);
       choices.forEach(anchor => anchor.removeEventListener("click", choose));
-      form.removeEventListener("submit", submit);
+      unbindEnquiry();
     };
   }, []);
 
