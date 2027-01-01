@@ -26,18 +26,15 @@ export default function KidsPartyClient() {
     function updateEstimate() {
       const item = packages[getPackage()];
       const count = Number(guests.value);
-      const valid = Number.isSafeInteger(count) && count >= 1 && count <= 100;
+      const valid = Number.isSafeInteger(count) && count >= 1 && count <= 20;
       container!.querySelector("#estimate-label")!.textContent = valid
         ? `${item.name} · ${count} ${count === 1 ? "child" : "children"}`
         : item.name;
       const total = container!.querySelector("#estimate-price")!;
       const detail = container!.querySelector("#estimate-note")!;
       if (!valid) {
-        total.textContent = "Enter the number of children";
+        total.textContent = "Enter 1-20 children";
         detail.textContent = "Minimum charge for 10 children · 2-hour party";
-      } else if (count > 12) {
-        total.textContent = "Personalised quote";
-        detail.textContent = "Larger groups: space, staffing and price confirmed on enquiry.";
       } else {
         total.textContent = `€${Math.max(10, count) * item.price} including VAT`;
         detail.textContent = count < 10
@@ -58,16 +55,14 @@ export default function KidsPartyClient() {
       event.preventDefault();
       if (!form.reportValidity()) return;
       const count = Number(guests.value);
-      if (!Number.isSafeInteger(count) || count < 1 || count > 100) return;
+      if (!Number.isSafeInteger(count) || count < 1 || count > 20) return;
       const data = new FormData(form);
       const item = packages[getPackage()];
       const date = String(data.get("date") || "");
       const displayDate = /^\d{4}-\d{2}-\d{2}$/.test(date)
         ? new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "Europe/Malta" }).format(new Date(date + "T12:00:00Z"))
         : date;
-      const price = count > 12
-        ? `Please quote for ${count} children (standard package €${item.price} per child, minimum charge for 10)`
-        : `€${Math.max(10, count) * item.price} including VAT${count < 10 ? " (minimum charge for 10 children)" : ""}`;
+      const price = `€${Math.max(10, count) * item.price} including VAT${count < 10 ? " (minimum charge for 10 children)" : ""}`;
       const body = [
         "Hello Crafteris Studio,", "", "I would like to enquire about a children's birthday party.", "",
         `Package: ${item.name}`, `Preferred date: ${displayDate}`, `Number of children: ${count}`,
