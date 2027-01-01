@@ -38,16 +38,6 @@ export default function Home() {
         </div>
         {heroImage.startsWith("/") && !heroImage.startsWith("//") ? <Image className={styles.homeHeroPhoto} src={heroImage} alt="Colourful creative work at Crafteris" width={1200} height={800} sizes="(max-width: 600px) 100vw, 55vw" priority /> : <img className={styles.homeHeroPhoto} src={heroImage} alt="Colourful creative work at Crafteris" fetchPriority="high" />}
       </section>
-      <section className={styles.henFeature} aria-labelledby="home-hen-heading">
-        <Image src="/hen-parties/prosecco.webp" alt="Pottery painting with prosecco and nibbles; hen-party design inspiration" width={1536} height={1024} sizes="(max-width: 700px) 100vw, 50vw" />
-        <div className={styles.henCopy}>
-          <p className={styles.eyebrow}>Celebrate at Crafteris · From €35 per person</p>
-          <h2 id="home-hen-heading">Hen Parties</h2>
-          <p className={styles.henTagline}>Pottery, prosecco &amp; your favourite people.</p>
-          <p>Paint a keepsake each, or create a four-place tea or dinner set together for the happy couple. Three creative packages with prosecco, nibbles and time to celebrate.</p>
-          <Link className={styles.henButton} href="/creative-hen-parties">Explore the hen-party packages <span aria-hidden="true">→</span></Link>
-        </div>
-      </section>
       <section className={styles.offerings} aria-labelledby="offerings-heading">
         <p className={styles.eyebrow}>Explore Crafteris</p>
         <h2 id="offerings-heading">Find your way to create.</h2>
@@ -57,9 +47,23 @@ export default function Home() {
           <div className={styles.offeringCopy}><h3>{item.title}<span aria-hidden="true">↗</span></h3><p>{item.text}</p><span className={styles.cardLink}>{item.label} →</span></div>
         </Link>)}</div>
       </section>
-      <section className={styles.groupFeature} aria-labelledby="group-heading">
-        <Image src="/team-building/team-building.jpg" alt="A group enjoying a creative activity together" width={1200} height={800} sizes="(max-width: 600px) 100vw, 50vw" />
-        <div><p className={styles.eyebrow}>Better together</p><h2 id="group-heading">Make memories together.</h2><p>Plan a creative team event, birthday, school visit or private celebration. We’ll help you choose an activity that suits your group.</p><Link href="/team-building">Explore group experiences →</Link></div>
+      <section className={styles.celebrationsGrid} aria-label="Parties and groups">
+        <Link className={styles.offeringCard} href="/team-building">
+          <Image src="/team-building/team-building.jpg" alt="A group enjoying a creative activity together" width={1200} height={800} sizes="(max-width: 700px) 100vw, 50vw" />
+          <div className={styles.celebrationCopy}>
+            <h2>Groups &amp; celebrations</h2>
+            <p>Plan a creative team event, birthday, school visit or private celebration. We’ll help you choose an activity that suits your group.</p>
+            <span className={styles.cardLink}>Explore group experiences →</span>
+          </div>
+        </Link>
+        <Link className={styles.offeringCard} href="/creative-hen-parties">
+          <Image src="/hen-parties/prosecco.webp" alt="Pottery painting with prosecco and nibbles; hen-party design inspiration" width={1536} height={1024} sizes="(max-width: 700px) 100vw, 50vw" />
+          <div className={styles.celebrationCopy}>
+            <h2>Hen parties</h2>
+            <p>Pottery, prosecco and your favourite people. Paint a keepsake each or create a tea or dinner set together, with nibbles and time to celebrate. From €35 per person.</p>
+            <span className={styles.cardLink}>Explore hen-party packages →</span>
+          </div>
+        </Link>
       </section>
       <section className={styles.shopFeature} aria-labelledby="shop-heading">
         <p className={styles.eyebrow}>Materials for makers</p><h2 id="shop-heading">A world of colour on our shelves.</h2>
